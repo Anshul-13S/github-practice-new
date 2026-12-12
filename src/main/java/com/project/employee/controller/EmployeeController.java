@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,66 +22,70 @@ import com.project.employee.model.EmployeeResponse;
 import com.project.employee.service.EmployeeService;
 
 @RestController
-@RequestMapping(value="/employee")
+@RequestMapping(value = "/employee")
 public class EmployeeController {
-	
+
 	private static final Logger log = LoggerFactory.getLogger(EmployeeController.class);
 
 	private EmployeeService employeeService;
-	
+
 	public EmployeeController(EmployeeService employeeService) {
 		super();
 		this.employeeService = employeeService;
 	}
 
-	@GetMapping(path="/getAllEmployees")
-	public ResponseEntity<List<EmployeeResponse>> getAllEmployees()
-	{
+	@GetMapping(path = "/getAllEmployees")
+	public ResponseEntity<List<EmployeeResponse>> getAllEmployees() {
 		log.info("Inside getAllEmployees API ");
 		List<EmployeeResponse> employeeResponse = employeeService.getAllEmployees();
-		return ResponseEntity.ok(employeeResponse);	
+		return ResponseEntity.ok(employeeResponse);
 	}
-	
+
 	@GetMapping("/getEmployeeById")
-	public ResponseEntity<EmployeeResponse> getEmployeeById(@RequestParam(required = false) Long employeeId)
-	{
+	public ResponseEntity<EmployeeResponse> getEmployeeById(@RequestParam(required = false) Long employeeId) {
 		log.info("Inside getEmployeeById API ");
 		EmployeeResponse response = employeeService.getEmployeeById(employeeId);
-		
+
 		return ResponseEntity.ok(response);
 	}
-	
+
 	@GetMapping("/searchEmployees")
-	public ResponseEntity<List<EmployeeResponse>> searchEmployees(@RequestParam(required=false) String keyword)
-	{
+	public ResponseEntity<List<EmployeeResponse>> searchEmployees(@RequestParam(required = false) String keyword) {
 		List<EmployeeResponse> response = employeeService.searchEmployees(keyword);
+
+		return ResponseEntity.ok(response);
+	}
+
+	@GetMapping("/getEmployeesPage")
+	public ResponseEntity<Page<EmployeeResponse>> getEmployeesPage(@RequestParam(required = false) Integer page,
+			@RequestParam(required = false) Integer size) {
+
+		Page<EmployeeResponse> response = employeeService.getEmployeesPage(page,size);
 		
 		return ResponseEntity.ok(response);
 	}
-	
-	@PostMapping(path="/createEmployee")
-	public ResponseEntity<EmployeeResponse> createEmployee(@RequestBody EmployeeRequest employeeRequest)
-	{
+
+	@PostMapping(path = "/createEmployee")
+	public ResponseEntity<EmployeeResponse> createEmployee(@RequestBody EmployeeRequest employeeRequest) {
 		log.info("Inside createEmployee API ");
 		EmployeeResponse employeeResponse = employeeService.createEmployee(employeeRequest);
-		
-		return new ResponseEntity<>(employeeResponse,HttpStatus.CREATED);
+
+		return new ResponseEntity<>(employeeResponse, HttpStatus.CREATED);
 	}
-	
-	@PatchMapping(path="/updateEmployee/{employeeId}")
-	public ResponseEntity<Void> updateEmployee(@RequestBody EmployeeRequest employeeRequest, @PathVariable Long employeeId)
-	{
+
+	@PatchMapping(path = "/updateEmployee/{employeeId}")
+	public ResponseEntity<Void> updateEmployee(@RequestBody EmployeeRequest employeeRequest,
+			@PathVariable Long employeeId) {
 		log.info("Inside updateEmployee API ");
-		employeeService.updateEmployee(employeeRequest,employeeId);
+		employeeService.updateEmployee(employeeRequest, employeeId);
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
-	
-	@DeleteMapping(path="/deleteEmployee")
-	public ResponseEntity<Void> deleteEmployee(@RequestParam Long employeeId)
-	{
+
+	@DeleteMapping(path = "/deleteEmployee")
+	public ResponseEntity<Void> deleteEmployee(@RequestParam Long employeeId) {
 		log.info("Inside deleteEmployee API ");
 		employeeService.deleteEmployee(employeeId);
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
-	
+
 }
