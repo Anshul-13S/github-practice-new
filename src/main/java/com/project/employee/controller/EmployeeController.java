@@ -44,6 +44,7 @@ public class EmployeeController {
 	@GetMapping("/getEmployeeById")
 	public ResponseEntity<EmployeeResponse> getEmployeeById(@RequestParam(required = false) Long employeeId) {
 		log.info("Inside getEmployeeById API ");
+		log.info("Get Employee By Id Request Received");
 		EmployeeResponse response = employeeService.getEmployeeById(employeeId);
 
 		return ResponseEntity.ok(response);
