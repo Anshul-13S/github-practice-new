@@ -82,6 +82,7 @@ public class EmployeeController {
 	public ResponseEntity<Void> updateEmployee(@RequestBody EmployeeRequest employeeRequest,
 			@PathVariable Long employeeId) {
 		log.info("Inside updateEmployee API ");
+		log.info("Employee Update API processing started ");
 		employeeService.updateEmployee(employeeRequest, employeeId);
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
