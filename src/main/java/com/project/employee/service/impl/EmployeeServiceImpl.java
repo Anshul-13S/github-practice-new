@@ -5,6 +5,10 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
@@ -96,6 +100,18 @@ public class EmployeeServiceImpl implements EmployeeService {
 		}
 
 		return responseList;
+	}
+	
+	@Override
+	public Page<EmployeeResponse> getEmployeesPage(Integer page, Integer size) {
+
+		validateEmployeesPage(page, size);
+		
+		Pageable pageable = PageRequest.of(page,size,Sort.by(Sort.Direction.ASC, "employeeId"));
+		
+		Page<EmployeeDTO> employeePage = employeeRepository.findAll(pageable);
+		
+		return employeePage.map(this::mapToResponse);
 	}
 
 	@Override
@@ -193,6 +209,28 @@ public class EmployeeServiceImpl implements EmployeeService {
 					HttpStatus.NOT_FOUND.value());
 		}
 	}
+	
+	private void validateEmployeesPage(Integer page,Integer size)
+	{
+		if(page==null || size==null)
+		{
+			throw new EmployeeException(ErrorStatus.EMPLOYEEPAGINATIONPAGEORSIZEISNULL.getValue(),
+					ErrorStatus.EMPLOYEEPAGINATIONPAGEORSIZEISNULL.getReason(),
+					ErrorStatus.EMPLOYEEPAGINATIONPAGEORSIZEISNULL.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+		if(page<0)
+		{
+			throw new EmployeeException(ErrorStatus.EMPLOYEEPAGINATIONNEGATIVEPAGENUMBER.getValue(),
+					ErrorStatus.EMPLOYEEPAGINATIONNEGATIVEPAGENUMBER.getReason(),
+					ErrorStatus.EMPLOYEEPAGINATIONNEGATIVEPAGENUMBER.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+		if(size<1 || size>100)
+		{
+			throw new EmployeeException(ErrorStatus.EMPLOYEEPAGINATIONINVALIDPAGESIZE.getValue(),
+					ErrorStatus.EMPLOYEEPAGINATIONINVALIDPAGESIZE.getReason(),
+					ErrorStatus.EMPLOYEEPAGINATIONINVALIDPAGESIZE.getDescription(), HttpStatus.BAD_REQUEST.value());
+		}
+	}
 
 	private EmployeeResponse mapToResponse(EmployeeDTO emp) {
 		EmployeeResponse response = new EmployeeResponse();
@@ -214,4 +252,6 @@ public class EmployeeServiceImpl implements EmployeeService {
 		}
 		return response;
 	}
+
+	
 }
