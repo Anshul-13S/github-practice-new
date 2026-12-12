@@ -60,6 +60,7 @@ public class EmployeeController {
 	public ResponseEntity<Page<EmployeeResponse>> getEmployeesPage(@RequestParam(required = false) Integer page,
 			@RequestParam(required = false) Integer size) {
 
+		log.info("Inside getEmployeesPage API ");
 		Page<EmployeeResponse> response = employeeService.getEmployeesPage(page,size);
 		
 		return ResponseEntity.ok(response);
