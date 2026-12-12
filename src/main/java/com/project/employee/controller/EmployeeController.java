@@ -60,7 +60,7 @@ public class EmployeeController {
 	@GetMapping("/getEmployeesPage")
 	public ResponseEntity<Page<EmployeeResponse>> getEmployeesPage(@RequestParam(required = false) Integer page,
 			@RequestParam(required = false) Integer size) {
-
+  
 		log.info("Inside getEmployeesPage API ");
 		log.info("Employee Pagination API processing started ");
 		log.info("Employee Pagination API execution started ");
@@ -89,6 +89,7 @@ public class EmployeeController {
 	@DeleteMapping(path = "/deleteEmployee")
 	public ResponseEntity<Void> deleteEmployee(@RequestParam Long employeeId) {
 		log.info("Inside deleteEmployee API ");
+		log.info("Employee Deleteion API processing started ");
 		employeeService.deleteEmployee(employeeId);
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
