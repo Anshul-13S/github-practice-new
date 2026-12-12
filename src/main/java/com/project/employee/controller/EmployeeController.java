@@ -62,6 +62,7 @@ public class EmployeeController {
 			@RequestParam(required = false) Integer size) {
 
 		log.info("Inside getEmployeesPage API ");
+		log.info("Employee Pagination API processing started ");
 		Page<EmployeeResponse> response = employeeService.getEmployeesPage(page,size);
 		
 		return ResponseEntity.ok(response);
