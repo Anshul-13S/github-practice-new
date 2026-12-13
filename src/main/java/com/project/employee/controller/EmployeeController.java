@@ -37,6 +37,7 @@ public class EmployeeController {
 	@GetMapping(path = "/getAllEmployees")
 	public ResponseEntity<List<EmployeeResponse>> getAllEmployees() {
 		log.info("Inside getAllEmployees API ");
+		log.info("Employee Get All API processing started ");
 		List<EmployeeResponse> employeeResponse = employeeService.getAllEmployees();
 		return ResponseEntity.ok(employeeResponse);
 	}
