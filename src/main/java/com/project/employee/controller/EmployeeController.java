@@ -53,6 +53,7 @@ public class EmployeeController {
 
 	@GetMapping("/searchEmployees")
 	public ResponseEntity<List<EmployeeResponse>> searchEmployees(@RequestParam(required = false) String keyword) {
+		log.info("Inside searchEmployees API ");
 		List<EmployeeResponse> response = employeeService.searchEmployees(keyword);
 
 		return ResponseEntity.ok(response);
