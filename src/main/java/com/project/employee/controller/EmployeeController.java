@@ -94,6 +94,7 @@ public class EmployeeController {
 	public ResponseEntity<Void> deleteEmployee(@RequestParam Long employeeId) {
 		log.info("Inside deleteEmployee API ");
 		log.info("Employee Deleteion API processing started ");
+		log.info("Employee Deleteion API execution started ");
 		employeeService.deleteEmployee(employeeId);
 		return new ResponseEntity<>(HttpStatus.OK);
 	}
